@@ -1,0 +1,33 @@
+# Binarios compilados
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Cobertura y perfiles
+*.prof
+coverage.*
+
+# Directorios de herramientas y dependencias locales
+/vendor/
+
+# Archivos temporales y del sistema operativo
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Configuración de editores / IDEs
+.idea/
+.vscode/
+*.swp
+*~
