@@ -6,51 +6,51 @@ DB_URL=postgresql://postgres:password@localhost:5432/devboard?sslmode=disable
 
 .PHONY: run build test lint migrate-up migrate-down generate tidy help
 
-## run: correr la aplicación
+## run: run the application
 run:
 	go run $(MAIN_PATH)/main.go
 
-## build: compilar el binario
+## build: build the binary
 build:
 	go build -o bin/$(APP_NAME) $(MAIN_PATH)
 
-## test: correr todos los tests con race detector
+## test: run all tests with race detector
 test:
 	go test -race -cover ./...
 
-## lint: analizar el código con golangci-lint
+## lint: analyze the code with golangci-lint
 lint:
 	golangci-lint run ./...
 
-## migrate-up: aplicar todas las migraciones pendientes
+## migrate-up: apply all pending migrations
 migrate-up:
 	migrate -path $(MIGRATE_PATH) -database "$(DB_URL)" up
 
-## migrate-down: revertir la última migración
+## migrate-down: revert the last migration
 migrate-down:
 	migrate -path $(MIGRATE_PATH) -database "$(DB_URL)" down 1
 
-## generate: correr go generate en todo el proyecto
+## generate: run go generate across the project
 generate:
 	go generate ./...
 
-## tidy: limpiar y verificar dependencias
+## tidy: clean and verify dependencies
 tidy:
 	go mod tidy
 	go mod verify
 
-## help: mostrar este menú
+## help: show this menu
 help:
 	@grep -E '^##' Makefile | sed 's/## //'
 
-## docker-up: levantar los servicios de desarrollo
+## docker-up: start the development services
 docker-up:
 	docker compose up -d
 
-## docker-down: detener los servicios de desarrollo
+## docker-down: stop the development services
 docker-down: 
 	docker compose down
 
-## docker-logs: ver logs de todos los servicios
+## docker-logs: view logs from all services
 docker-logs:
 	docker compose logs -f

@@ -1,4 +1,4 @@
-# Binarios compilados
+# Compiled binaries
 bin/
 *.exe
 *.exe~
@@ -8,24 +8,24 @@ bin/
 *.test
 *.out
 
-# Variables de entorno y secretos
+# Environment variables and secrets
 .env
 .env.*
 
-# Cobertura y perfiles
+# Coverage and profiles
 *.prof
 coverage.*
 
-# Directorios de herramientas y dependencias locales
+# Local tools and dependency directories
 /vendor/
 
-# Archivos temporales y del sistema operativo
+# Temporary and operating system files
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
 
-# Configuración de editores / IDEs
+# Editor / IDE configuration
 .idea/
 .vscode/
 *.swp

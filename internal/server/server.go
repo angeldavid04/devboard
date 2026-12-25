@@ -21,16 +21,16 @@ type Server struct {
 // New creates a server configured for addr with conservative read, write,
 // header, and idle timeouts.
 func New(addr string, logger *slog.Logger) *Server {
-	mux := http.NewServeMux() // Enrutador http
+	mux := http.NewServeMux() // HTTP router
 
 	httpServer := &http.Server{
 		Addr:    addr,
 		Handler: mux,
 
-		// Sin los timeouts una conexión lenta o multiples conexiones pueden saturar el servidor
+		// Without timeouts, a slow connection or multiple connections can overwhelm the server
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      30 * time.Second,
-		IdleTimeout:       60 * time.Second, // Tiempo maximo de conexión
+		IdleTimeout:       60 * time.Second, // Maximum connection idle time
 		ReadHeaderTimeout: 5 * time.Second,
 		MaxHeaderBytes:    1 << 20,
 	}
@@ -44,7 +44,7 @@ func New(addr string, logger *slog.Logger) *Server {
 
 // Start server
 func (server *Server) Start() error {
-	quit := make(chan os.Signal, 1) // Canal para recibir señales del OS
+	quit := make(chan os.Signal, 1) // Channel for receiving OS signals
 	signal.Notify(quit, syscall.SIGTERM, syscall.SIGINT)
 
 	defer signal.Stop(quit)
@@ -57,10 +57,10 @@ func (server *Server) Start() error {
 		}
 	}()
 
-	select { // Se escuchan ambos canales serveErr y quit
-	case err := <-serveErr: // Error del servidor
+	select { // Listen to both channels: serveErr and quit
+	case err := <-serveErr: // Server error
 		return err
-	case sig := <-quit: // Señal de apagado
+	case sig := <-quit: // Shutdown signal
 		server.logger.Info("señal recibida, iniciando shutdown",
 			slog.String("signal", sig.String()))
 	}

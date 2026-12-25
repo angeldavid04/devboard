@@ -16,7 +16,7 @@ func NewHealthHandler() *HealthHandler {
 
 // healthResponse struct
 type healthResponse struct {
-	Status  string `json:"status"` // Serialización en json
+	Status  string `json:"status"` // JSON serialization
 	Version string `json:"version"`
 }
 
@@ -27,7 +27,7 @@ func (handle *HealthHandler) ServeHTTP(writer http.ResponseWriter, _ *http.Reque
 	}
 
 	writer.Header().Set("Content-Type", "application/json")
-	writer.WriteHeader(http.StatusOK) // opcional
+	writer.WriteHeader(http.StatusOK) // optional
 
 	if err := json.NewEncoder(writer).Encode(resp); err != nil {
 		return

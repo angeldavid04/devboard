@@ -37,17 +37,17 @@ func (rr *responseRecorder) Write(b []byte) (int, error) {
 
 // Logger returns a middleware that logs each request with log package
 func Logger(logger *slog.Logger) func(http.Handler) http.Handler {
-	// Función que conecta los handlers
+	// Function that wires the handlers
 	return func(next http.Handler) http.Handler {
-		// Función que hace el trabajo en cada petición
+		// Function that does the work for each request
 		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 			start := time.Now()
 			rec := newResponseRecorder(writer)
 
-			// llamar al siguiente handler
+			// call the next handler
 			next.ServeHTTP(rec, request)
 
-			// log estructurado
+			// structured log
 			logger.InfoContext(request.Context(), "request completado",
 				slog.String("method", request.Method),
 				slog.String("path", request.URL.Path),

@@ -11,7 +11,7 @@ func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 			defer func() {
-				// patrón estándar para capturar panics
+				// standard pattern to recover from panics
 				if err := recover(); err != nil {
 					stack := debug.Stack() // Stack trace
 
