@@ -46,7 +46,6 @@ func New(addr string, logger *slog.Logger) *Server {
 func (server *Server) Start() error {
 	quit := make(chan os.Signal, 1) // Channel for receiving OS signals
 	signal.Notify(quit, syscall.SIGTERM, syscall.SIGINT)
-
 	defer signal.Stop(quit)
 
 	serveErr := make(chan error, 1)
