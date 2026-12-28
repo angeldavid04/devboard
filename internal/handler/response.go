@@ -55,7 +55,7 @@ func RespondError(writer http.ResponseWriter, request *http.Request, logger *slo
 		problem.Status = http.StatusBadRequest
 	default:
 		problem.Type = problemBaseURL + "/not-found"
-		problem.Title = "Recurso no encontrado"
+		problem.Title = "Error interno del servidor"
 		problem.Status = http.StatusInternalServerError
 		problem.Detail = "ha ocurrido un error inesperado"
 		logger.ErrorContext(request.Context(), "error no clasificado",
