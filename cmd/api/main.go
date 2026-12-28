@@ -4,12 +4,20 @@ package main
 import (
 	"os"
 
+	_ "github.com/angeldavid04/devboard/docs"
 	"github.com/angeldavid04/devboard/internal/handler"
 	"github.com/angeldavid04/devboard/internal/logger"
 	"github.com/angeldavid04/devboard/internal/middlewares"
 	"github.com/angeldavid04/devboard/internal/server"
+	httpSwagger "github.com/swaggo/http-swagger"
 )
 
+// @title Devboard API
+// @version 1.0
+// @description API REST for project management
+// @contact.name Support Angel López
+// @host localhost:8080
+// @BasePath /api/v1
 func main() {
 	logger := logger.New(logger.DefaultConfig())
 
@@ -20,6 +28,7 @@ func main() {
 
 	healthHandler := handler.NewHealthHandler()
 
+	srv.RegisterRoutes("GET /docs/", httpSwagger.WrapHandler)
 	srv.RegisterRoutes("GET /health", healthHandler)
 	srv.RegisterRoutes("GET /ready", healthHandler)
 

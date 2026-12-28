@@ -54,3 +54,7 @@ docker-down:
 ## docker-logs: view logs from all services
 docker-logs:
 	docker compose logs -f
+
+## docs: generate OpenAPI documentation with swag
+docs:
+	swag init -g cmd/api/main.go -o docs
