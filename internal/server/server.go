@@ -9,9 +9,11 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/angeldavid04/devboard/internal/middlewares"
 )
 
-// Server manages the underlying HTTP server and request multiplexer (mux)
+// Server manages the underlying HTTP server and request multiplexer (mux).
 type Server struct {
 	httpServer *http.Server
 	mux        *http.ServeMux
@@ -20,29 +22,33 @@ type Server struct {
 
 // New creates a server configured for addr with conservative read, write,
 // header, and idle timeouts.
-func New(addr string, logger *slog.Logger) *Server {
+func New(addr string, opts ...Option) *Server {
+	cfg := defaultConfig()
+
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+
 	mux := http.NewServeMux() // HTTP router
 
 	httpServer := &http.Server{
-		Addr:    addr,
-		Handler: mux,
-
-		// Without timeouts, a slow connection or multiple connections can overwhelm the server
-		ReadTimeout:       10 * time.Second,
-		WriteTimeout:      30 * time.Second,
-		IdleTimeout:       60 * time.Second, // Maximum connection idle time
-		ReadHeaderTimeout: 5 * time.Second,
-		MaxHeaderBytes:    1 << 20,
+		Addr:              addr,
+		Handler:           mux,
+		ReadTimeout:       cfg.readTimeout,
+		WriteTimeout:      cfg.writeTimeout,
+		IdleTimeout:       cfg.idleTimeout,
+		ReadHeaderTimeout: cfg.readHeaderTimeout,
+		MaxHeaderBytes:    cfg.maxHeaderBytes,
 	}
 
 	return &Server{
 		httpServer: httpServer,
 		mux:        mux,
-		logger:     logger,
+		logger:     cfg.logger,
 	}
 }
 
-// Start server
+// Start begins serving requests and handles graceful shutdown on OS signals.
 func (server *Server) Start() error {
 	quit := make(chan os.Signal, 1) // Channel for receiving OS signals
 	signal.Notify(quit, syscall.SIGTERM, syscall.SIGINT)
@@ -77,17 +83,22 @@ func (server *Server) Start() error {
 	return nil
 }
 
-// RegisterRoutes register a route with a handler
+// RegisterRoutes registers a route with its handler.
 func (server *Server) RegisterRoutes(pattern string, handler http.Handler) {
 	server.mux.Handle(pattern, handler)
 }
 
-// ServeHTTP server
+// ServeHTTP delegates request handling to the server mux.
 func (server *Server) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
 	server.mux.ServeHTTP(writer, request)
 }
 
-// Use function for middlewares
+// Use wraps the server handler with a middleware.
 func (server *Server) Use(middleware func(http.Handler) http.Handler) {
 	server.httpServer.Handler = middleware(server.httpServer.Handler)
+}
+
+// UseChain wraps the server handler with a chain of middlewares.
+func (server *Server) UseChain(middlewaresParams ...middlewares.Middleware) {
+	server.httpServer.Handler = middlewares.Chain(server.httpServer.Handler, middlewaresParams...)
 }

@@ -8,7 +8,7 @@ DB_URL=postgresql://postgres:password@localhost:5432/devboard?sslmode=disable
 
 ## run: run the application
 run:
-	go run $(MAIN_PATH)/main.go
+	GO_ENV=development go run $(MAIN_PATH)/main.go
 
 ## build: build the binary
 build:
