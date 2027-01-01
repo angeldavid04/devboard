@@ -1,4 +1,4 @@
-// Package logger inits logger configs
+// Package logger configures and builds structured loggers.
 package logger
 
 import (
@@ -7,14 +7,14 @@ import (
 	"os"
 )
 
-// Config struct
+// Config holds the logger configuration.
 type Config struct {
 	Level  slog.Level
 	JSON   bool
 	Output io.Writer
 }
 
-// DefaultConfig function
+// DefaultConfig returns the development logger configuration.
 func DefaultConfig() Config {
 	return Config{
 		Level:  slog.LevelDebug,
@@ -23,7 +23,7 @@ func DefaultConfig() Config {
 	}
 }
 
-// ProductionConfig function
+// ProductionConfig returns the production logger configuration.
 func ProductionConfig() Config {
 	return Config{
 		Level:  slog.LevelInfo,
@@ -32,7 +32,7 @@ func ProductionConfig() Config {
 	}
 }
 
-// New slog.Logger with a config
+// New creates a slog.Logger from the given configuration.
 func New(config Config) *slog.Logger {
 	out := config.Output
 

@@ -15,7 +15,7 @@ type errorResponse struct {
 	Details []validator.ValidationError `json:"details,omitempty"`
 }
 
-// ProblemDetails struct standard rfc 7807
+// ProblemDetails represents an RFC 7807 problem details response.
 type ProblemDetails struct {
 	Type     string                      `json:"type"`
 	Title    string                      `json:"title"`
@@ -27,7 +27,7 @@ type ProblemDetails struct {
 
 const problemBaseURL = "https://ricardocuellar.dev/errors"
 
-// RespondError centralized
+// RespondError writes a centralized error response.
 func RespondError(writer http.ResponseWriter, request *http.Request, logger *slog.Logger, err error) {
 	var problem ProblemDetails
 	problem.Instance = request.URL.Path
@@ -76,7 +76,7 @@ func RespondError(writer http.ResponseWriter, request *http.Request, logger *slo
 	}
 }
 
-// RespondValidationError responds validation errors
+// RespondValidationError responds with validation errors.
 func RespondValidationError(writer http.ResponseWriter, errs []validator.ValidationError) error {
 	return respondJSON(writer, http.StatusBadRequest, errorResponse{
 		Error:   "datos de entrada inválidos",
@@ -84,7 +84,7 @@ func RespondValidationError(writer http.ResponseWriter, errs []validator.Validat
 	})
 }
 
-// ResponseJSON sends a successful response in JSON format
+// ResponseJSON sends a successful response in JSON format.
 func ResponseJSON(writer http.ResponseWriter, status int, data any) error {
 	return respondJSON(writer, status, data)
 }

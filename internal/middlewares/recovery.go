@@ -6,12 +6,12 @@ import (
 	"runtime/debug"
 )
 
-// Recovery records panics
+// Recovery returns a middleware that recovers from panics and logs them.
 func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 			defer func() {
-				// standard pattern to recover from panics
+				// Standard pattern to recover from panics.
 				if err := recover(); err != nil {
 					stack := debug.Stack() // Stack trace
 

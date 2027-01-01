@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-// PaginationParams represents pagination params
+// PaginationParams represents pagination parameters.
 type PaginationParams struct {
 	Cursor string
 	Limit  int
@@ -16,7 +16,7 @@ const (
 	maxLimit     = 100
 )
 
-// ParsePagination reads the cursor and the limit of the query string
+// ParsePagination reads the cursor and limit from the query string.
 func ParsePagination(request *http.Request) PaginationParams {
 	cursor := request.URL.Query().Get("cursor")
 	limit := defaultLimit
@@ -34,7 +34,7 @@ func ParsePagination(request *http.Request) PaginationParams {
 	return PaginationParams{Cursor: cursor, Limit: limit}
 }
 
-// PaginatedResponse is the standard format for any pagination
+// PaginatedResponse is the standard response format for paginated data.
 type PaginatedResponse[T any] struct {
 	Data       []T    `json:"data"`
 	NextCursor string `json:"next_cursor,omitempty"`

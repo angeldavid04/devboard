@@ -1,4 +1,4 @@
-// Package handler health
+// Package handler contains the HTTP handlers and response helpers.
 package handler
 
 import (
@@ -6,24 +6,24 @@ import (
 	"net/http"
 )
 
-// HealthHandler struct
+// HealthHandler handles health check requests.
 type HealthHandler struct{}
 
-// NewHealthHandler constructor
+// NewHealthHandler creates a new HealthHandler.
 func NewHealthHandler() *HealthHandler {
 	return &HealthHandler{}
 }
 
-// healthResponse struct
+// healthResponse is the payload returned by the health check endpoint.
 type healthResponse struct {
 	Status  string `json:"status"` // JSON serialization
 	Version string `json:"version"`
 }
 
-// HealthCheck verify that the server is working
+// ServeHTTP verifies that the server is working.
 //
 // @Summary Health check
-// @Description verify that the server is running and responding to requests
+// @Description verifies that the server is running and responding to requests
 // @Tags  system
 // @Produce json
 // @Success 200 {object} healthResponse
@@ -35,7 +35,7 @@ func (handle *HealthHandler) ServeHTTP(writer http.ResponseWriter, _ *http.Reque
 	}
 
 	writer.Header().Set("Content-Type", "application/json")
-	writer.WriteHeader(http.StatusOK) // optional
+	writer.WriteHeader(http.StatusOK)
 
 	if err := json.NewEncoder(writer).Encode(resp); err != nil {
 		return

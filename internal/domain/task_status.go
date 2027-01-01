@@ -1,4 +1,4 @@
-// Package domain task status
+// Package domain defines domain types and errors.
 package domain
 
 import (

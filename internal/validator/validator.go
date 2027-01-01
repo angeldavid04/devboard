@@ -1,4 +1,4 @@
-// Package validator v10
+// Package validator wraps the validator v10 library.
 package validator
 
 import (
@@ -8,25 +8,25 @@ import (
 	"github.com/go-playground/validator/v10"
 )
 
-// Validator wraps the third-party validator
+// Validator wraps the third-party validator.
 type Validator struct {
 	validate *validator.Validate
 }
 
-// New Validator constructor
+// New creates a new Validator.
 func New() *Validator {
 	return &Validator{
 		validate: validator.New(validator.WithRequiredStructEnabled()),
 	}
 }
 
-// ValidationError struct for validation errors
+// ValidationError represents a validation error for a single field.
 type ValidationError struct {
 	Field   string `json:"field"`
 	Message string `json:"message"`
 }
 
-// Validate validates a struct according to its tags and returns translated, readable errors
+// Validate validates a struct according to its tags and returns readable, translated errors.
 func (v *Validator) Validate(s interface{}) []ValidationError {
 	err := v.validate.Struct(s)
 	if err == nil {

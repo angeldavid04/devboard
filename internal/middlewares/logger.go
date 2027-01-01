@@ -1,4 +1,4 @@
-// Package middlewares offers http wrappers to run functionalities before or after an endpoint
+// Package middlewares provides HTTP wrappers that run logic before or after endpoints.
 package middlewares
 
 import (
@@ -35,19 +35,16 @@ func (rr *responseRecorder) Write(b []byte) (int, error) {
 	return rr.ResponseWriter.Write(b)
 }
 
-// Logger returns a middleware that logs each request with log package
+// Logger returns a middleware that logs every request using the log/slog package.
 func Logger(logger *slog.Logger) func(http.Handler) http.Handler {
-	// Function that wires the handlers
 	return func(next http.Handler) http.Handler {
-		// Function that does the work for each request
 		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 			start := time.Now()
 			rec := newResponseRecorder(writer)
 
-			// call the next handler
 			next.ServeHTTP(rec, request)
 
-			// structured log
+			// Write a structured log entry for the completed request.
 			logger.InfoContext(request.Context(), "request completado",
 				slog.String("method", request.Method),
 				slog.String("path", request.URL.Path),
